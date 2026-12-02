@@ -25,9 +25,14 @@ Trend-following with a chop gate, built for a full 24-hour cycle:
 - **Exits:** trailing stop (3.5x 15-minute ATR, floored at 100 bps),
   trend-break exit (fast EMA under slow EMA by 10 bps for 2 bars), or a
   240-bar time stop when a trade never clears +20 bps.
-- **Risk guards:** 25-bar cooldown after a stop-out, a −3% daily circuit
-  breaker (flatten and halt), a 120-bar warmup, no new entries in the
-  final 15 bars.
+- **Risk guards:** 25-bar cooldown after a stop-out, a −6% circuit
+  breaker (flatten and halt — the race allows 25% drawdown, so −6%
+  only stops a real bleed; a halted bot keeps reading every bar and
+  flushing valid no-action replies until done, never breaking the
+  pipe), a 120-bar warmup, no new entries in the final 15 bars, an
+  explicit flatten 3 minutes before the window ends (from bar
+  timestamps, not a bar count), and a zero-trade safeguard: one $300
+  round-trip forced if no trade has ever filled by 22.5 hours elapsed.
 
 The bot is fully deterministic: no clock, no environment, no unseeded
 randomness. Every decision is a pure function of the bars seen so far and
